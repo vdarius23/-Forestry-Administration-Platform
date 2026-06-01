@@ -67,15 +67,16 @@ describe("LoginPage", () => {
       screen.getByText("Romanian Forestry Administration Platform"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Secure every forestry workflow with HTTPS sessions, 3-step authentication, and role-aware access control.",
-      ),
+      screen.getByRole("heading", {
+        name: "Access the final forestry platform",
+      }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "HTTPS-secured login, register, logout, and password recovery endpoints",
-      ),
+      screen.getByRole("heading", { name: "Secure Sign In" }),
     ).toBeInTheDocument();
+    expect(screen.queryByText("Project Overview")).not.toBeInTheDocument();
+    expect(screen.queryByText("Quick Start")).not.toBeInTheDocument();
+    expect(screen.queryByText("Cookie activity monitor")).not.toBeInTheDocument();
   });
 
   it("completes the three-step login flow", async () => {

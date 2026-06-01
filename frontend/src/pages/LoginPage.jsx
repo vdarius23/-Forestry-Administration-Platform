@@ -10,10 +10,7 @@ import Stack from "react-bootstrap/Stack";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import forestLogo from "../assets/forest-logo.svg";
 import { useAuth } from "../hooks/useAuth";
-import {
-  getActivitySnapshot,
-  recordLandingPreference,
-} from "../utils/activityCookies";
+import { recordLandingPreference } from "../utils/activityCookies";
 
 function destinationForRole(role) {
   if (role === "CONTRACTOR") return "/dashboard/contractor";
@@ -25,40 +22,6 @@ const authModes = [
   { key: "login", label: "Sign In" },
   { key: "register", label: "Register" },
   { key: "recover", label: "Recover" },
-];
-
-const landingNavItems = [
-  { label: "Home", href: "#top" },
-  { label: "Project Overview", href: "#overview" },
-  { label: "Quick Start", href: "#quick-start" },
-  { label: "Secure Access", href: "#signin" },
-];
-
-const requirements = [
-  "HTTPS-secured login, register, logout, and password recovery endpoints",
-  "Role-aware tokens with contractor, Ocol, and authority permission schemes",
-  "Three-step authentication: password, one-time code, and personal security phrase",
-  "Automatic session logout after inactivity, plus explicit logout support",
-  "Persisted dashboards, admin workspaces, chat, and request automation combined in one final platform",
-];
-
-const quickStartSteps = [
-  "Open the HTTPS application and choose Sign In, Register, or Recover.",
-  "If you register, pick a role and enter the matching invite code.",
-  "For sign-in, complete the 3-step challenge: password, one-time code, and security phrase.",
-  "After login, the secure session expires automatically if the user stays inactive.",
-];
-
-const seededAccounts = [
-  "Contractor: contractor@forestapp.ro / Password123! / pine-ridge-echo",
-  "Ocol: ocol@forestapp.ro / Password123! / district-cedar-watch",
-  "Authority (ADMIN): authority@forestapp.ro / Password123! / oversight-fir-signal",
-];
-
-const roleInviteCodes = [
-  "Contractor invite: FOREST-CONTRACTOR-2026",
-  "Ocol invite: FOREST-OCOL-2026",
-  "Authority invite: FOREST-AUTHORITY-2026",
 ];
 
 function LoginPage() {
@@ -79,7 +42,6 @@ function LoginPage() {
   const [activeMode, setActiveMode] = useState("login");
   const [status, setStatus] = useState({ variant: "", message: "" });
   const [submitting, setSubmitting] = useState("");
-  const [cookieSnapshot, setCookieSnapshot] = useState(getActivitySnapshot());
 
   const [email, setEmail] = useState("contractor@forestapp.ro");
   const [password, setPassword] = useState("Password123!");
@@ -103,10 +65,6 @@ function LoginPage() {
   const [recoveryPhrase, setRecoveryPhrase] = useState("pine-ridge-echo");
   const [newPassword, setNewPassword] = useState("ForestPass2026!");
   const [confirmNewPassword, setConfirmNewPassword] = useState("ForestPass2026!");
-
-  useEffect(() => {
-    setCookieSnapshot(getActivitySnapshot());
-  }, []);
 
   useEffect(() => {
     if (authNotice) {
@@ -137,8 +95,9 @@ function LoginPage() {
 
   function setMode(mode) {
     setActiveMode(mode);
-    recordLandingPreference(mode === "login" ? "Secure Access" : authModes.find((item) => item.key === mode)?.label || mode);
-    setCookieSnapshot(getActivitySnapshot());
+    recordLandingPreference(
+      authModes.find((item) => item.key === mode)?.label || mode,
+    );
     if (authNotice) {
       clearAuthNotice();
     }
@@ -317,33 +276,10 @@ function LoginPage() {
           <div className="eyebrow-text text-light mt-4">
             Romanian Forestry Administration Platform
           </div>
-          <h1 className="hero-title">
-            Secure every forestry workflow with HTTPS sessions, 3-step
-            authentication, and role-aware access control.
-          </h1>
+          <h1 className="hero-title">Access the final forestry platform</h1>
           <p className="hero-copy">
-            The final platform now presents the cumulative experience: encrypted
-            communication, secure register/login/recovery flows, idle session
-            timeouts, token-based permissions, persisted forestry data, global
-            chat, and authority management workspaces in one polished runtime.
+            Sign in, register, or recover a role-based account to continue.
           </p>
-          <div className="landing-pill-row">
-            {landingNavItems.map((item) => (
-              <Button
-                key={item.label}
-                as="a"
-                href={item.href}
-                variant="light"
-                className="landing-pill"
-                onClick={() => {
-                  recordLandingPreference(item.label);
-                  setCookieSnapshot(getActivitySnapshot());
-                }}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </div>
         </section>
 
         <Row className="justify-content-center g-4 login-reference-layout">
@@ -372,10 +308,10 @@ function LoginPage() {
                 </h2>
                 <p className="muted-copy mb-4">
                   {activeMode === "login"
-                    ? "Use a seeded or registered user to enter the platform."
+                    ? "Use your account credentials to open the secure workspace."
                     : activeMode === "register"
                       ? "Create a role-based account with a valid invite code and security phrase."
-                      : "Recover the password through a secure recovery challenge."}
+                      : "Recover access with the secure recovery challenge."}
                 </p>
 
                 {status.message ? (
@@ -723,108 +659,6 @@ function LoginPage() {
                     </Form>
                   )
                 ) : null}
-
-                <div className="demo-credentials mt-4">
-                  <strong>Seeded demo accounts</strong>
-                  {seededAccounts.map((item) => (
-                    <div key={item}>{item}</div>
-                  ))}
-                </div>
-                <div className="demo-credentials mt-3">
-                  <strong>Role invite codes</strong>
-                  {roleInviteCodes.map((item) => (
-                    <div key={item}>{item}</div>
-                  ))}
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-
-        <Row className="g-4 login-reference-meta">
-          <Col md={6} xl={3}>
-            <Card className="surface-card login-info-card" id="overview">
-              <Card.Body className="p-4">
-                <div className="eyebrow-text">Secure access</div>
-                <h3 className="landing-section-heading">Project Overview</h3>
-                <p className="landing-card-copy mb-3">
-                  The platform now combines secure authentication with the
-                  persisted forestry, chat, and authority workspaces from the
-                  earlier milestones.
-                </p>
-                <ul className="landing-list login-meta-list">
-                  {requirements.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={6} xl={3}>
-            <Card className="surface-card login-info-card" id="quick-start">
-              <Card.Body className="p-4">
-                <div className="eyebrow-text">Quick start</div>
-                <h3 className="landing-section-heading">Quick Start</h3>
-                <div className="quick-start-list">
-                  {quickStartSteps.map((step, index) => (
-                    <div key={step} className="quick-start-item">
-                      <div className="quick-start-number">{index + 1}</div>
-                      <p className="mb-0">{step}</p>
-                    </div>
-                  ))}
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={6} xl={3}>
-            <Card className="surface-card login-info-card">
-              <Card.Body className="p-4">
-                <div className="eyebrow-text">Demo access</div>
-                <h3 className="landing-section-heading">Seeded accounts</h3>
-                <div className="demo-credentials mt-0">
-                  {seededAccounts.map((item) => (
-                    <div key={item}>{item}</div>
-                  ))}
-                </div>
-                <div className="demo-credentials mt-3">
-                  <strong>Role invite codes</strong>
-                  {roleInviteCodes.map((item) => (
-                    <div key={item}>{item}</div>
-                  ))}
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={6} xl={3}>
-            <Card className="surface-card login-info-card">
-              <Card.Body className="p-4">
-                <div className="eyebrow-text">Session signals</div>
-                <h3 className="landing-section-heading">Cookie activity monitor</h3>
-                <p className="landing-card-copy mb-3">
-                  Route and preference activity stay visible without storing passwords or tokens in cookies.
-                </p>
-                <div className="cookie-monitor-grid cookie-monitor-grid-compact">
-                  <div>
-                    <span>Visit count</span>
-                    <strong>{cookieSnapshot.activity.visitCount || 0}</strong>
-                  </div>
-                  <div>
-                    <span>Last route</span>
-                    <strong>{cookieSnapshot.activity.lastRoute || "N/A"}</strong>
-                  </div>
-                  <div>
-                    <span>Preferred role</span>
-                    <strong>
-                      {cookieSnapshot.preferences.preferredRole || "N/A"}
-                    </strong>
-                  </div>
-                  <div>
-                    <span>Preferred section</span>
-                    <strong>
-                      {cookieSnapshot.preferences.preferredLandingSection || "N/A"}
-                    </strong>
-                  </div>
-                </div>
               </Card.Body>
             </Card>
           </Col>

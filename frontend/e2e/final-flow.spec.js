@@ -9,7 +9,9 @@ const SECURITY_PHRASES = {
 
 async function loginAs(page, email) {
   await page.goto("/login");
-  await expect(page.getByRole("heading", { name: "Project Overview" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Access the final forestry platform" }),
+  ).toBeVisible();
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Start secure sign-in" }).click();
@@ -53,10 +55,14 @@ test.describe("final app behavior", () => {
     page,
   }) => {
     await page.goto("/login");
-    await expect(page.getByRole("heading", { name: "Project Overview" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Access the final forestry platform" }),
+    ).toBeVisible();
 
-    await page.getByRole("button", { name: "Quick Start", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Quick Start" })).toBeVisible();
+    await page.getByRole("button", { name: "Register", exact: true }).click();
+    await expect(
+      page.getByRole("heading", { name: "Secure Registration" }),
+    ).toBeVisible();
 
     const cookies = await context.cookies();
     const activity = parseCookie(cookies, "forestapp_activity");
@@ -64,7 +70,7 @@ test.describe("final app behavior", () => {
 
     expect(activity.visitCount).toBeGreaterThanOrEqual(1);
     expect(activity.lastRoute).toBe("/login");
-    expect(preferences.preferredLandingSection).toBe("Quick Start");
+    expect(preferences.preferredLandingSection).toBe("Register");
   });
 
   test("validates contractor request input before saving", async ({ page }) => {
