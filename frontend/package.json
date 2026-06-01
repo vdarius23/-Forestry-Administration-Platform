@@ -1,0 +1,45 @@
+{
+  "name": "forestry-frontend",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --coverage",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "powershell -ExecutionPolicy Bypass -File ..\\run-final-e2e.ps1 -SkipInstall",
+    "test:e2e:runner": "playwright test",
+    "test:e2e:report": "playwright test --trace on && playwright show-report",
+    "test:e2e:timeline": "playwright test --ui",
+    "report:e2e": "playwright show-report",
+    "test:silver": "npm run test:coverage && npm run test:e2e",
+    "playwright:install": "playwright install"
+  },
+  "dependencies": {
+    "@stomp/stompjs": "^7.2.0",
+    "axios": "^1.7.2",
+    "bootstrap": "^5.3.3",
+    "leaflet": "^1.9.4",
+    "react": "^18.2.0",
+    "react-bootstrap": "^2.10.2",
+    "react-dom": "^18.2.0",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.22.3",
+    "recharts": "^2.12.7",
+    "sockjs-client": "^1.6.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@playwright/test": "^1.49.1",
+    "@vitejs/plugin-react": "4.7.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "jsdom": "^26.1.0",
+    "vite": "5.4.19",
+    "vitest": "^2.1.9"
+  }
+}
